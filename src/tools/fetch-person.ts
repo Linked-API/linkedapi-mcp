@@ -13,6 +13,7 @@ export class FetchPersonTool extends OperationTool<TFetchPersonParams, unknown> 
     retrieveEducation: z.boolean().optional().default(false),
     retrieveSkills: z.boolean().optional().default(false),
     retrieveLanguages: z.boolean().optional().default(false),
+    retrieveContactInfo: z.boolean().optional().default(false),
     retrievePosts: z.boolean().optional().default(false),
     retrieveComments: z.boolean().optional().default(false),
     retrieveReactions: z.boolean().optional().default(false),
@@ -39,7 +40,7 @@ export class FetchPersonTool extends OperationTool<TFetchPersonParams, unknown> 
   public override getTool(): Tool {
     return {
       name: this.name,
-      description: `Allows you to open a person page to retrieve their basic information and perform additional person-related actions if needed. (st.openPersonPage action). Allows additional optional retrieval of experience, education, skills, languages, posts, comments and reactions. The basic information carries urn — the person's permanent LinkedIn member URN (urn:li:member:<id>), or null when LinkedIn does not expose it. Retrieved posts carry urn on their author and reposter as well.
+      description: `Allows you to open a person page to retrieve their basic information and perform additional person-related actions if needed. (st.openPersonPage action). Allows additional optional retrieval of experience, education, skills, languages, contact info, posts, comments and reactions. The basic information carries urn — the person's permanent LinkedIn member URN (urn:li:member:<id>), or null when LinkedIn does not expose it. Retrieved posts carry urn on their author and reposter as well.
 ⚠️ **PERFORMANCE WARNING**: Only set additional retrieval flags to true if you specifically need that data. Each additional parameter significantly increases execution time:
 💡 **Recommendation**: Start with basic info only. Only request additional data if the user explicitly asks for it or if it's essential for the current task.
 `,
@@ -70,6 +71,11 @@ export class FetchPersonTool extends OperationTool<TFetchPersonParams, unknown> 
             type: 'boolean',
             description:
               "Optional. Whether to retrieve the person's languages information. Default is false.",
+          },
+          retrieveContactInfo: {
+            type: 'boolean',
+            description:
+              "Optional. Whether to retrieve the person's contact info: email, phones, websites, birthday ({ month, day }) and connectedAt. LinkedIn shows the email, phones, birthday and connection date only to 1st-degree connections; a missing value is null or an empty array, not an error. Default is false.",
           },
           retrievePosts: {
             type: 'boolean',

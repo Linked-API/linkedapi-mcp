@@ -9,6 +9,8 @@ DEFAULT BEHAVIOR: Always use basic requests first. For example:
 
 DON'T enable multiple optional flags unless the user specifically requests all that data.
 
+PAID LOOKUPS: find_person_email with a source other than contactInfo, and find_person_by_email, spend the user's enrichment credits. Call them only when the user asks to find an email or a profile by email.
+
 AUTHENTICATION ERROR HANDLING
 
 WHEN YOU GET AN AUTHENTICATION ERROR:

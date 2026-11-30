@@ -32,6 +32,8 @@ import { FetchCompanyTool } from './tools/fetch-company.js';
 import { FetchJobTool } from './tools/fetch-job.js';
 import { FetchPersonTool } from './tools/fetch-person.js';
 import { FetchPostTool } from './tools/fetch-post.js';
+import { FindPersonByEmailTool } from './tools/find-person-by-email.js';
+import { FindPersonEmailTool } from './tools/find-person-email.js';
 import { GetApiUsageTool } from './tools/get-api-usage-stats.js';
 import { GetChangelogTool } from './tools/get-changelog.js';
 import { GetConversationTool } from './tools/get-conversation.js';
@@ -149,6 +151,8 @@ export class LinkedApiTools {
       new SearchPostsTool(),
       new FetchCompanyTool(),
       new FetchPersonTool(),
+      new FindPersonEmailTool(),
+      new FindPersonByEmailTool(),
       new EndorsePersonSkillTool(),
       new EndorsePersonSkillsTool(),
       new FetchPostTool(),
