@@ -12,6 +12,7 @@ export class FetchCompanyTool extends OperationTool<TFetchCompanyParams, unknown
     retrieveEmployees: z.boolean().optional().default(false),
     retrievePosts: z.boolean().optional().default(false),
     retrieveDMs: z.boolean().optional().default(false),
+    retrieveJobs: z.boolean().optional(),
     postsRetrievalConfig: z
       .object({
         limit: z.number().min(1).max(20).optional(),
@@ -21,6 +22,14 @@ export class FetchCompanyTool extends OperationTool<TFetchCompanyParams, unknown
     dmsRetrievalConfig: z
       .object({
         limit: z.number().min(1).max(20).optional(),
+      })
+      .optional(),
+    jobsRetrievalConfig: z
+      .object({
+        limit: z.number().int().min(1).max(100).optional(),
+        location: z.string().min(1).max(200).optional(),
+        includeSubsidiaries: z.boolean().optional(),
+        datePosted: z.enum(['anyTime', 'past24Hours', 'pastWeek', 'pastMonth']).optional(),
       })
       .optional(),
     employeesRetrievalConfig: z
@@ -45,7 +54,7 @@ export class FetchCompanyTool extends OperationTool<TFetchCompanyParams, unknown
     return {
       name: this.name,
       description:
-        'Allows you to open a company page to retrieve its basic information (st.openCompanyPage action). Can optionally retrieve employees, posts and decision makers. The basic information carries urn — the permanent LinkedIn organization URN of the company (urn:li:organization:<id>); retrieved employees and decision makers carry their own member urn (urn:li:member:<id>), and retrieved posts carry urn on their author and reposter. Each of them is null when LinkedIn does not expose the identifier.',
+        'Allows you to open a company page to retrieve its basic information (st.openCompanyPage action). Can optionally retrieve employees, posts, decision makers and jobs. The basic information carries urn — the permanent LinkedIn organization URN of the company (urn:li:organization:<id>); retrieved employees and decision makers carry their own member urn (urn:li:member:<id>), and retrieved posts carry urn on their author and reposter. Each of them is null when LinkedIn does not expose the identifier. Retrieved jobs are the same objects search_jobs returns; a company with no open jobs returns an empty array.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -68,6 +77,10 @@ export class FetchCompanyTool extends OperationTool<TFetchCompanyParams, unknown
             type: 'boolean',
             description:
               "Optional. Whether to retrieve the company's decision makers information. Default is false.",
+          },
+          retrieveJobs: {
+            type: 'boolean',
+            description: "Optional. Whether to retrieve the company's jobs. Default is false.",
           },
           postsRetrievalConfig: {
             type: 'object',
@@ -95,6 +108,34 @@ export class FetchCompanyTool extends OperationTool<TFetchCompanyParams, unknown
                 type: 'number',
                 description:
                   'Optional. Number of decision makers to retrieve. Defaults to 20, with a maximum value of 20. If a company has fewer decision makers than specified, only the available ones will be returned.',
+              },
+            },
+          },
+          jobsRetrievalConfig: {
+            type: 'object',
+            description:
+              'Optional. Configuration for retrieving jobs. Available only if retrieveJobs is true.',
+            properties: {
+              limit: {
+                type: 'number',
+                description:
+                  'Optional. Number of jobs to retrieve. Defaults to 25, with a maximum value of 100.',
+              },
+              location: {
+                type: 'string',
+                description:
+                  "Optional. Where the jobs are, as a free-form location (e.g., 'San Francisco, California, United States'). Defaults to United States.",
+              },
+              includeSubsidiaries: {
+                type: 'boolean',
+                description:
+                  "Optional. Also return the jobs of the companies LinkedIn groups with this one – for Microsoft, that includes GitHub – so a job may name another company; read each job's companyName. A job of another company of the group that LinkedIn marks as a near match is not returned. Default is false.",
+              },
+              datePosted: {
+                type: 'string',
+                enum: ['anyTime', 'past24Hours', 'pastWeek', 'pastMonth'],
+                description:
+                  'Optional. Return only jobs posted within this time. Defaults to anyTime.',
               },
             },
           },
