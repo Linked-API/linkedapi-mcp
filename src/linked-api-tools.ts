@@ -34,6 +34,8 @@ import { FetchPersonTool } from './tools/fetch-person.js';
 import { FetchPostTool } from './tools/fetch-post.js';
 import { FindPersonByEmailTool } from './tools/find-person-by-email.js';
 import { FindPersonEmailTool } from './tools/find-person-email.js';
+import { FollowCompanyTool } from './tools/follow-company.js';
+import { FollowPersonTool } from './tools/follow-person.js';
 import { GetApiUsageTool } from './tools/get-api-usage-stats.js';
 import { GetChangelogTool } from './tools/get-changelog.js';
 import { GetConversationTool } from './tools/get-conversation.js';
@@ -103,6 +105,10 @@ import { SendMessageTool } from './tools/send-message.js';
 import { SyncConversationTool } from './tools/sync-conversation.js';
 import { SyncInboxTool } from './tools/sync-inbox.js';
 import { SyncNetworkTool } from './tools/sync-network.js';
+import { UnfollowCompanyTool } from './tools/unfollow-company.js';
+import { UnfollowPersonTool } from './tools/unfollow-person.js';
+import { UpdateProfileAboutTool } from './tools/update-profile-about.js';
+import { UpdateProfileIntroTool } from './tools/update-profile-intro.js';
 import { WithdrawConnectionRequestTool } from './tools/withdraw-connection-request.js';
 import type { TLinkedApiToolResult } from './types/linked-api-tool-result.type.js';
 import { AdminTool } from './utils/admin-tool.js';
@@ -155,6 +161,10 @@ export class LinkedApiTools {
       new FindPersonByEmailTool(),
       new EndorsePersonSkillTool(),
       new EndorsePersonSkillsTool(),
+      new FollowPersonTool(),
+      new UnfollowPersonTool(),
+      new FollowCompanyTool(),
+      new UnfollowCompanyTool(),
       new FetchPostTool(),
       new FetchJobTool(),
       new ReactToPostTool(),
@@ -167,6 +177,8 @@ export class LinkedApiTools {
       new RetrieveProfileViewersTool(),
       new RetrieveSSITool(),
       new RetrievePerformanceTool(),
+      new UpdateProfileIntroTool(),
+      new UpdateProfileAboutTool(),
       // Sales Navigator tools
       new NvSendMessageTool(),
       new NvSyncInboxTool(),
