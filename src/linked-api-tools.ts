@@ -19,12 +19,14 @@ import { AdminReparseAccountInfoTool } from './tools/admin-reparse-account-info.
 import { AdminResetLimitsTool } from './tools/admin-reset-limits.js';
 import { AdminSetLimitsTool } from './tools/admin-set-limits.js';
 import { AdminSetSeatsTool } from './tools/admin-set-seats.js';
+import { ArchiveJobTool } from './tools/archive-job.js';
 import { CheckConnectionStatusTool } from './tools/check-connection-status.js';
 import { CommentOnPostTool } from './tools/comment-on-post.js';
 import { CreatePostTool } from './tools/create-post.js';
 import { CreateRepostTool } from './tools/create-repost.js';
 import { CreateSignalTool } from './tools/create-signal.js';
 import { DeleteSignalTool } from './tools/delete-signal.js';
+import { DeleteTrackedJobTool } from './tools/delete-tracked-job.js';
 import { EndorsePersonSkillTool } from './tools/endorse-person-skill.js';
 import { EndorsePersonSkillsTool } from './tools/endorse-person-skills.js';
 import { ExecuteCustomWorkflowTool } from './tools/execute-custom-workflow.js';
@@ -34,6 +36,8 @@ import { FetchPersonTool } from './tools/fetch-person.js';
 import { FetchPostTool } from './tools/fetch-post.js';
 import { FindPersonByEmailTool } from './tools/find-person-by-email.js';
 import { FindPersonEmailTool } from './tools/find-person-email.js';
+import { FollowCompanyTool } from './tools/follow-company.js';
+import { FollowPersonTool } from './tools/follow-person.js';
 import { GetApiUsageTool } from './tools/get-api-usage-stats.js';
 import { GetChangelogTool } from './tools/get-changelog.js';
 import { GetConversationTool } from './tools/get-conversation.js';
@@ -93,6 +97,8 @@ import { RetrievePendingRequestsTool } from './tools/retrieve-pending-requests.j
 import { RetrievePerformanceTool } from './tools/retrieve-performance.js';
 import { RetrieveProfileViewersTool } from './tools/retrieve-profile-viewers.js';
 import { RetrieveSSITool } from './tools/retrieve-ssi.js';
+import { RetrieveTrackedJobsTool } from './tools/retrieve-tracked-jobs.js';
+import { SaveJobTool } from './tools/save-job.js';
 import { SearchCompaniesTool } from './tools/search-companies.js';
 import { SearchJobsTool } from './tools/search-jobs.js';
 import { SearchPeopleTool } from './tools/search-people.js';
@@ -100,9 +106,16 @@ import { SearchPostsTool } from './tools/search-posts.js';
 import { SendConnectionRequestTool } from './tools/send-connection-request.js';
 import { SendFeedbackTool } from './tools/send-feedback.js';
 import { SendMessageTool } from './tools/send-message.js';
+import { SetJobStageTool } from './tools/set-job-stage.js';
 import { SyncConversationTool } from './tools/sync-conversation.js';
 import { SyncInboxTool } from './tools/sync-inbox.js';
 import { SyncNetworkTool } from './tools/sync-network.js';
+import { UnarchiveJobTool } from './tools/unarchive-job.js';
+import { UnfollowCompanyTool } from './tools/unfollow-company.js';
+import { UnfollowPersonTool } from './tools/unfollow-person.js';
+import { UnsaveJobTool } from './tools/unsave-job.js';
+import { UpdateProfileAboutTool } from './tools/update-profile-about.js';
+import { UpdateProfileIntroTool } from './tools/update-profile-intro.js';
 import { WithdrawConnectionRequestTool } from './tools/withdraw-connection-request.js';
 import type { TLinkedApiToolResult } from './types/linked-api-tool-result.type.js';
 import { AdminTool } from './utils/admin-tool.js';
@@ -155,8 +168,19 @@ export class LinkedApiTools {
       new FindPersonByEmailTool(),
       new EndorsePersonSkillTool(),
       new EndorsePersonSkillsTool(),
+      new FollowPersonTool(),
+      new UnfollowPersonTool(),
+      new FollowCompanyTool(),
+      new UnfollowCompanyTool(),
       new FetchPostTool(),
       new FetchJobTool(),
+      new RetrieveTrackedJobsTool(),
+      new SaveJobTool(),
+      new UnsaveJobTool(),
+      new SetJobStageTool(),
+      new ArchiveJobTool(),
+      new UnarchiveJobTool(),
+      new DeleteTrackedJobTool(),
       new ReactToPostTool(),
       new CommentOnPostTool(),
       new ReactToCommentTool(),
@@ -167,6 +191,8 @@ export class LinkedApiTools {
       new RetrieveProfileViewersTool(),
       new RetrieveSSITool(),
       new RetrievePerformanceTool(),
+      new UpdateProfileIntroTool(),
+      new UpdateProfileAboutTool(),
       // Sales Navigator tools
       new NvSendMessageTool(),
       new NvSyncInboxTool(),

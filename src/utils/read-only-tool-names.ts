@@ -43,6 +43,7 @@ export const READ_ONLY_TOOL_NAMES: ReadonlySet<string> = new Set([
   'retrieve_performance',
   'retrieve_profile_viewers',
   'retrieve_ssi',
+  'retrieve_tracked_jobs',
   'search_companies',
   'search_jobs',
   'search_people',
