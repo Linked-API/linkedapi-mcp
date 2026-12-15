@@ -96,9 +96,12 @@ import { RetrieveInvitationsTool } from './tools/retrieve-invitations.js';
 import { RetrievePendingRequestsTool } from './tools/retrieve-pending-requests.js';
 import { RetrievePerformanceTool } from './tools/retrieve-performance.js';
 import { RetrieveProfileViewersTool } from './tools/retrieve-profile-viewers.js';
+import { RetrieveSavedPostsTool } from './tools/retrieve-saved-posts.js';
 import { RetrieveSSITool } from './tools/retrieve-ssi.js';
+import { RetrieveThreadsTool } from './tools/retrieve-threads.js';
 import { RetrieveTrackedJobsTool } from './tools/retrieve-tracked-jobs.js';
 import { SaveJobTool } from './tools/save-job.js';
+import { SavePostTool } from './tools/save-post.js';
 import { SearchCompaniesTool } from './tools/search-companies.js';
 import { SearchJobsTool } from './tools/search-jobs.js';
 import { SearchPeopleTool } from './tools/search-people.js';
@@ -114,9 +117,11 @@ import { UnarchiveJobTool } from './tools/unarchive-job.js';
 import { UnfollowCompanyTool } from './tools/unfollow-company.js';
 import { UnfollowPersonTool } from './tools/unfollow-person.js';
 import { UnsaveJobTool } from './tools/unsave-job.js';
+import { UnsavePostTool } from './tools/unsave-post.js';
 import { UpdateProfileAboutTool } from './tools/update-profile-about.js';
 import { UpdateProfileIntroTool } from './tools/update-profile-intro.js';
 import { WithdrawConnectionRequestTool } from './tools/withdraw-connection-request.js';
+import { WithdrawConnectionRequestsTool } from './tools/withdraw-connection-requests.js';
 import type { TLinkedApiToolResult } from './types/linked-api-tool-result.type.js';
 import { AdminTool } from './utils/admin-tool.js';
 import { PublicTool } from './utils/public-tool.js';
@@ -149,10 +154,12 @@ export class LinkedApiTools {
       new SyncNetworkTool(),
       new GetNetworkTool(),
       new ManageConversationTool(),
+      new RetrieveThreadsTool(),
       new CheckConnectionStatusTool(),
       new RetrieveConnectionsTool(),
       new SendConnectionRequestTool(),
       new WithdrawConnectionRequestTool(),
+      new WithdrawConnectionRequestsTool(),
       new RetrievePendingRequestsTool(),
       new RetrieveInvitationsTool(),
       new AcceptInvitationTool(),
@@ -188,6 +195,9 @@ export class LinkedApiTools {
       new CreatePostTool(),
       new CreateRepostTool(),
       new RetrieveFeedTool(),
+      new RetrieveSavedPostsTool(),
+      new SavePostTool(),
+      new UnsavePostTool(),
       new RetrieveProfileViewersTool(),
       new RetrieveSSITool(),
       new RetrievePerformanceTool(),
