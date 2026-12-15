@@ -38,6 +38,7 @@ export const READ_ONLY_TOOL_NAMES: ReadonlySet<string> = new Set([
   'rc_retrieve_project_candidates',
   'retrieve_connections',
   'retrieve_feed',
+  'retrieve_saved_posts',
   'retrieve_invitations',
   'retrieve_pending_requests',
   'retrieve_performance',
