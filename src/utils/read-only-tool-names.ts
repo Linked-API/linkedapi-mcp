@@ -30,6 +30,7 @@ export const READ_ONLY_TOOL_NAMES: ReadonlySet<string> = new Set([
   'nv_retrieve_list_leads',
   'nv_retrieve_list_accounts',
   'nv_retrieve_saved_searches',
+  'nv_retrieve_threads',
   'nv_search_companies',
   'nv_search_people',
   'rc_search_people',

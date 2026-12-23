@@ -65,6 +65,7 @@ import { NvRetrieveListAccountsTool } from './tools/nv-retrieve-list-accounts.js
 import { NvRetrieveListLeadsTool } from './tools/nv-retrieve-list-leads.js';
 import { NvRetrieveListsTool } from './tools/nv-retrieve-lists.js';
 import { NvRetrieveSavedSearchesTool } from './tools/nv-retrieve-saved-searches.js';
+import { NvRetrieveThreadsTool } from './tools/nv-retrieve-threads.js';
 import { NvSaveAccountTool } from './tools/nv-save-account.js';
 import { NvSaveLeadTool } from './tools/nv-save-lead.js';
 import { NvSearchCompaniesTool } from './tools/nv-search-companies.js';
@@ -209,6 +210,7 @@ export class LinkedApiTools {
       new NvSyncConversationTool(),
       new NvGetConversationTool(),
       new NvManageConversationTool(),
+      new NvRetrieveThreadsTool(),
       new NvRetrieveAlertsTool(),
       new NvRetrieveListsTool(),
       new NvDeleteListTool(),
