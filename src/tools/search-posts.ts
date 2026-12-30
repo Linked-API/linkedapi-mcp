@@ -80,6 +80,18 @@ const COMPANY_FILTER_ENTRY_JSON_SCHEMA = {
   ],
 };
 
+// The filter fields that make a search on their own. The order, the date and the content type do not:
+// with no term they describe LinkedIn's whole feed.
+const TERMLESS_FILTER_FIELDS = [
+  'fromMembers',
+  'fromCompanies',
+  'mentioningMembers',
+  'mentioningCompanies',
+  'postedBy',
+  'authorCompanies',
+  'authorIndustries',
+] as const;
+
 export class SearchPostsTool extends OperationTool<TSearchPostsParams, unknown> {
   public override readonly name = 'search_posts';
   public override readonly operationName = OPERATION_NAME.searchPosts;
@@ -105,15 +117,21 @@ export class SearchPostsTool extends OperationTool<TSearchPostsParams, unknown> 
         .optional(),
       customSearchUrl: z.string().optional(),
     })
-    .refine(({ term, customSearchUrl }) => Boolean(term) || Boolean(customSearchUrl), {
-      message: 'Either term or customSearchUrl must be provided.',
-    });
+    .refine(
+      ({ term, customSearchUrl, filter }) =>
+        Boolean(term) ||
+        Boolean(customSearchUrl) ||
+        TERMLESS_FILTER_FIELDS.some((field) => Boolean(filter?.[field]?.length)),
+      {
+        message: `Either term, customSearchUrl or a filter with at least one of ${TERMLESS_FILTER_FIELDS.join(', ')} must be provided.`,
+      },
+    );
 
   public override getTool(): Tool {
     return {
       name: this.name,
       description:
-        'Allows you to search posts applying various filtering criteria (st.searchPosts action). Either term or customSearchUrl must be provided, and when customSearchUrl is specified, filter is ignored entirely and only the facets already encoded in the URL are applied. LinkedIn widens a narrow query on its own, so a non-empty result does not mean the term matched — check the returned posts against your own criteria when an exact match matters. Unlike fetch_post, the author and reposter of a search result carry no urn, so fetch the post by its url when you need one.',
+        'Allows you to search posts applying various filtering criteria (st.searchPosts action). Either term, customSearchUrl or a filter with at least one of fromMembers, fromCompanies, mentioningMembers, mentioningCompanies, postedBy, authorCompanies, authorIndustries must be provided. To get posts of a person or a company on any topic, leave term out instead of sending a filler word. When customSearchUrl is specified, filter is ignored entirely and only the facets already encoded in the URL are applied. LinkedIn widens a narrow query on its own, so a non-empty result does not mean the term matched — check the returned posts against your own criteria when an exact match matters. Unlike fetch_post, the author and reposter of a search result carry no urn, so fetch the post by its url when you need one.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -122,7 +140,7 @@ export class SearchPostsTool extends OperationTool<TSearchPostsParams, unknown> 
             minLength: 1,
             maxLength: 50,
             description:
-              'Optional. Keyword or phrase to search, from 1 to 50 characters. Required unless customSearchUrl is specified.',
+              'Optional. Keyword or phrase to search, from 1 to 50 characters. May be left out when customSearchUrl or at least one of fromMembers, fromCompanies, mentioningMembers, mentioningCompanies, postedBy, authorCompanies or authorIndustries is specified; sort, datePosted and contentType alone are not enough.',
           },
           limit: {
             type: 'number',
